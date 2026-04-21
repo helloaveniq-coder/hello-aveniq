@@ -5,7 +5,7 @@
 ## 포함 기능
 
 - Next.js App Router 기반 랜딩 페이지
-- 실제 문의폼 연동 (`/api/contact` + Resend API)
+- 실제 문의폼 연동 (Formspree React SDK)
 - 포트폴리오 섹션
 - 고객사 로고/신뢰 섹션
 - SEO 메타데이터/OG/캐노니컬
@@ -25,19 +25,17 @@ npm run dev
 `.env.local` 파일을 만들고 아래 값을 설정하세요.
 
 ```bash
-RESEND_API_KEY=re_xxxxxxxxx
-CONTACT_TO_EMAIL=hello@getaveniq.com
-CONTACT_FROM_EMAIL=onboarding@resend.dev
+NEXT_PUBLIC_FORMSPREE_FORM_ID=xykldqlr
 ```
 
 ## Vercel 배포
 
 1. GitHub 저장소를 Vercel에 Import
-2. Environment Variables에 위 3개 설정
+2. Environment Variables에 위 1개 설정
 3. Deploy
 
 ## 문의 전송 동작
 
 - 프론트: `components/contact-form.tsx`
-- 백엔드: `app/api/contact/route.ts`
-- 스팸 방지: hidden honeypot 필드(`website`)
+- Formspree endpoint: `https://formspree.io/f/xykldqlr`
+- 스팸 방지: hidden honeypot 필드(`_gotcha`)
